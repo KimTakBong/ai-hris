@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Kevin v2 — Prototype Interaktif (Data Dummy)</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0}
+  header{background:linear-gradient(135deg,#111827,#1e3a5f);padding:20px 24px;position:sticky;top:0;z-index:5}
+  header h1{margin:0;font-size:20px} header p{margin:4px 0 0;color:#94a3b8;font-size:13px}
+  .banner{background:#fef3c7;color:#92400e;padding:10px 24px;font-size:13px}
+  .tabs{display:flex;gap:8px;padding:14px 24px 0;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+  .tabs button{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:99px;padding:8px 16px;font-size:13px;cursor:pointer}
+  .tabs button.on{background:#059669;border-color:#059669;color:#fff}
+  main{padding:16px 24px 40px;max-width:1100px;margin:0 auto}
+  section{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px;margin-bottom:16px}
+  section.hidden{display:none}
+  h2{margin:0 0 4px;font-size:16px} .sub{color:#94a3b8;font-size:12px;margin:0 0 14px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .card{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px;cursor:pointer}
+  .card:hover{border-color:#059669} .card b{font-size:22px;display:block} .card span{font-size:12px;color:#94a3b8}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:700px){.grid2{grid-template-columns:1fr}}
+  .chartbox{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px}
+  .chartbox h3{margin:0 0 8px;font-size:13px;color:#cbd5e1}
+  .bar-row{display:grid;grid-template-columns:90px 1fr 44px;gap:8px;align-items:center;font-size:12px;margin:7px 0}
+  .bar{height:14px;background:#334155;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#059669;border-radius:99px}
+  .bar i.warn{background:#f59e0b}.bar i.bad{background:#dc2626}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #334155}
+  th{color:#94a3b8;font-weight:600} tr.click{cursor:pointer} tr.click:hover td{background:#0f172a}
+  .detail{display:none;background:#0f172a;border:1px solid #059669;border-radius:10px;padding:14px;margin:10px 0;font-size:13px}
+  .detail.open{display:block}
+  .ok{color:#34d399}.bad{color:#f87171}.muted{color:#94a3b8;font-size:12px}
+  .pill{display:inline-block;background:#064e3b;color:#6ee7b7;border-radius:99px;padding:2px 8px;font-size:11px}
+  .pill.warn{background:#451a03;color:#fcd34d}
+  ul{margin:6px 0;padding-left:18px;font-size:13px} li{margin:4px 0}
+  footer{font-size:12px;color:#94a3b8;padding:0 24px 24px;max-width:1100px;margin:0 auto}
+  svg text{fill:#94a3b8;font-size:11px} svg .v{fill:#e2e8f0;font-weight:600}
+  .tip{position:fixed;pointer-events:none;background:#111827;border:1px solid #475569;color:#fff;font-size:12px;padding:6px 9px;border-radius:8px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<header><h1>Dashboard Kevin — Agency &amp; Management</h1><p>Satu dashboard untuk semua data: agency, management, Bibo Tracking, laporan karyawan &amp; KPI. Klik kartu / baris karyawan untuk detail.</p></header>
+<div class="banner"><b>PROTOTYPE v2 — semua angka di bawah ini DATA DUMMY</b> untuk nunjukin layout ke Kevin. Bukan data asli. Angka sama persis dengan v1, yang baru: grafik + bisa diklik.</div>
+<nav class="tabs" id="tabs">
+  <button class="on" data-f="all">Semua</button><button data-f="uang">💰 Uang</button><button data-f="sales">📈 Sales / Leads</button><button data-f="talent">⭐ Talent</button><button data-f="tim">👥 Tim &amp; KPI</button><button data-f="insight">🤖 AI Insight</button>
+</nav>
+<main>
+<section data-sec="uang">
+  <h2>1. Overview — Uang</h2><p class="sub">Bulan ini (dummy) · klik kartu Management / Agency untuk lihat pembagiannya</p>
+  <div class="cards">
+    <div class="card" onclick="showDonut()"><b>Rp 85 jt</b><span>Income bulan ini</span></div>
+    <div class="card"><b>Rp 120 jt</b><span>Target bulan ini</span></div>
+    <div class="card"><b>71%</b><span>Target tercapai</span><div class="bar" style="margin-top:8px"><i style="width:71%"></i></div></div>
+    <div class="card"><b>12 closing</b><span>dari 210 leads · 5,7%</span></div>
+    <div class="card" onclick="showDonut()"><b>Rp 52 jt</b><span>Management (61%)</span></div>
+    <div class="card" onclick="showDonut()"><b>Rp 33 jt</b><span>Agency (39%)</span></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chartbox"><h3>Income: Management vs Agency (Rp jt)</h3><div id="donut"></div><p class="muted">Management 52 · Agency 33 · total 85. Arahkan kursor ke grafik untuk angka.</p></div>
+    <div class="chartbox"><h3>Target vs realisasi</h3><div class="bar-row"><span>Realisasi</span><div class="bar"><i style="width:71%"></i></div><b>85 jt</b></div><div class="bar-row"><span>Target</span><div class="bar"><i class="warn" style="width:100%"></i></div><b>120 jt</b></div><p class="muted">Kurang Rp 35 jt dari target bulan ini (dummy).</p></div>
+  </div>
+</section>
+
+<section data-sec="sales">
+  <h2>2. Sales / Leads — Agency</h2><p class="sub">Pipeline bulan ini (dummy) · klik tahap untuk lihat konversinya</p>
+  <div id="funnel"></div>
+  <h3 style="font-size:13px;color:#cbd5e1;margin-top:16px">Leads per minggu — Karyawan A (target 125/minggu)</h3>
+  <div class="chartbox"><div id="weekly"></div><p class="muted">M1 50 · M2 150 · M3 100 · M4 50 = total 350. Garis putus-putus = target mingguan 125.</p></div>
+  <h3 style="font-size:13px;color:#cbd5e1">Leads per karyawan (bulan ini, dummy)</h3>
+  <table><tr><th>Karyawan</th><th>Leads</th><th>Closing</th></tr><tr><td>Lead Hunter (Karyawan A)</td><td>350</td><td>10</td></tr><tr><td>Staff B</td><td>120</td><td>2</td></tr></table>
+</section>
+
+<section data-sec="talent">
+  <h2>3. Talent &amp; Campaign — Management</h2><p class="sub">6 talent Kevin — nama asli sengaja TIDAK dikarang, nunggu list Kevin</p>
+  <table><tr><th>Talent</th><th>Niche</th><th>Followers</th><th>Rate card</th><th>Campaign jalan</th><th>Income</th></tr>
+  <tr><td>Talent 1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 3</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 4</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 5</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 6</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></table>
+  <p class="muted">Isi 6 talent Kevin di sini: nama, platform, niche, followers, rate card. Campaign &amp; income per talent muncul otomatis setelah data deal diisi.</p>
+</section>
+
+<section data-sec="tim">
+  <h2>4. Tim &amp; Performance</h2><p class="sub">Klik satu baris karyawan untuk buka profilnya (KPI per item + grafik mingguan + laporan AI)</p>
+  <table><tr><th>Karyawan</th><th>Role</th><th>Skor KPI bln ini</th><th>Tren</th><th>Laporan harian</th><th>Jam Bibo / jam laporan</th></tr>
+  <tr class="click" onclick="toggleDetail('dA')"><td>Karyawan A ▾</td><td>Lead Hunter</td><td><b>70% kuantitas</b> · <b class="ok">200% kualitas</b><div class="bar"><i style="width:70%"></i></div></td><td>↗ M2 naik, ↘ M4 turun</td><td>20 / 22 hari</td><td>38 jam / 40 jam</td></tr>
+  <tr class="click" onclick="toggleDetail('dB')"><td>Karyawan B ▾</td><td>Editor</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr class="click" onclick="toggleDetail('dC')"><td>Karyawan C ▾</td><td>HRD</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr class="click" onclick="toggleDetail('dD')"><td>Karyawan D ▾</td><td>(role ke-4: isi Kevin)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></table>
+  <div class="detail" id="dA"><b>Karyawan A — Lead Hunter</b> <span class="pill warn">Kuantitas gagal · Kualitas 2x</span>
+    <p>Target sebulan: 500 leads &amp; 5 closing. Realisasi 50+150+100+50 = <b>350 leads (70%)</b>, tapi <b>10 closing (200%)</b>.</p>
+    <div class="bar-row"><span>Kuantitas</span><div class="bar"><i class="bad" style="width:70%"></i></div><b>70%</b></div>
+    <div class="bar-row"><span>Kualitas</span><div class="bar"><i style="width:100%"></i></div><b>200%</b></div>
+    <div class="bar-row"><span>Bibo vs laporan</span><div class="bar"><i style="width:95%"></i></div><b>38/40 jam</b></div>
+    <p class="muted">Bibo di sini sebagai pembanding, bukan vonis: kalau laporan bilang kerja 8 jam tapi Bibo aktif 3 jam, AI nge-flag buat diklarifikasi.</p></div>
+  <div class="detail" id="dB"><b>Karyawan B — Editor.</b> KPI menunggu Kevin: video selesai, revisi, tepat waktu. Form harian per role dibuat AI setelah jobdesk + KPI dikasih.</div>
+  <div class="detail" id="dC"><b>Karyawan C — HRD.</b> KPI menunggu Kevin: proses rekrutmen/onboarding, tanpa target kuantitas.</div>
+  <div class="detail" id="dD"><b>Karyawan D.</b> Role ke-4 menunggu Kevin.</div>
+</section>
+
+<section data-sec="insight">
+  <h2>5. AI Insight</h2><p class="sub">Rangkuman otomatis dari data di atas (dummy)</p>
+  <ul><li><b>Mingguan — Karyawan A:</b> kuantitas kurang (70%), kualitas over (200%). Saran: pertahankan kualitas pitch, tambah volume di minggu 1 &amp; 4 yang drop.</li>
+  <li><b>Bulanan:</b> Karyawan A — kualitas meningkat, kuantitas stagnan. Editor &amp; HRD — menunggu KPI per role dari Kevin.</li></ul>
+</section>
+
+<section data-sec="insight">
+  <h2>Data yang harus di-supply Kevin (biar dashboard ini keisi beneran)</h2>
+  <ul><li>List 6 talent: nama, platform, niche, followers, rate card.</li><li>Jobdesk + KPI per karyawan/role (lead hunter, editor, HRD, + role ke-4).</li><li>Kategori brand target pertama (misal beauty / F&amp;B / fashion / gaming).</li><li>Akses / alamat Bibo Tracking (self-hosted atau cloud) buat auto-sync — Muse sudah gabung Tailscale Alfan, tinggal alamat &amp; port-nya.</li><li>Deal/closing yang sudah jalan: brand, nominal, tanggal, talent/client-nya.</li></ul>
+  <p class="muted">Karyawan nantinya lihat versi sendiri saja: KPI dia, progres dia, jam Bibo dia, laporan mingguan/bulanan dia — tanpa gaji &amp; performa teman.</p>
+</section>
+</main>
+<footer>Prototype v2, 1 file, tanpa backend &amp; tanpa data asli, tanpa dependensi eksternal (grafik SVG + JS sendiri). Dibuat 2026-11-26 dari v1 + permintaan Alfan "lebih interaktif, ada grafiknya". Angka dummy sama dengan v1.</footer>
+<div class="tip" id="tip"></div>
+<script>
+// shortcut: grafik digambar dari data dummy yang sama dengan v1; ganti angka di sini kalau data asli masuk.
+const tip=document.getElementById('tip');
+function showTip(e,t){tip.textContent=t;tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'}
+function hideTip(){tip.style.display='none'}
+// Donut Management 52 vs Agency 33
+(function(){const tot=85,m=52/ tot*360;document.getElementById('donut').innerHTML=
+`<svg viewBox="0 0 200 120" width="100%" height="120"><circle cx="60" cy="60" r="42" fill="none" stroke="#334155" stroke-width="22"/><circle cx="60" cy="60" r="42" fill="none" stroke="#059669" stroke-width="22" stroke-dasharray="${m/360*264} 264" transform="rotate(-90 60 60)" onmousemove="showTip(event,'Management: Rp 52 jt (61%)')" onmouseleave="hideTip()"/><text x="60" y="56" text-anchor="middle" class="v">Rp 85 jt</text><text x="60" y="72" text-anchor="middle">total</text><text x="125" y="50" fill="#34d399">● Management 52 jt</text><text x="125" y="70" fill="#f59e0b">● Agency 33 jt</text></svg>`})();
+// Funnel 210/140/48/22/12/18
+(function(){const d=[['Baru',210],['Di-pitch',140],['Dibalas',48],['Negosiasi',22],['Closing',12],['Gagal',18]];
+document.getElementById('funnel').innerHTML=d.map(([l,v])=>`<div class="bar-row" onmousemove="showTip(event,'${l}: ${v} leads (${(v/210*100).toFixed(1)}% dari baru)')" onmouseleave="hideTip()"><span>${l}</span><div class="bar"><i style="width:${v/210*100}%"></i></div><b>${v}</b></div>`).join('')})();
+// Weekly leads 50/150/100/50, target 125
+(function(){const w=[50,150,100,50],mx=160;let pts=w.map((v,i)=>`${30+i*55},${100-v/mx*80}`).join(' ');
+document.getElementById('weekly').innerHTML=`<svg viewBox="0 0 260 120" width="100%" height="120"><line x1="20" y1="20" x2="240" y2="20" stroke="#f59e0b" stroke-dasharray="5 4"/><text x="242" y="24">target 125</text><polyline points="${pts}" fill="none" stroke="#059669" stroke-width="3"/>${w.map((v,i)=>`<circle cx="${30+i*55}" cy="${100-v/mx*80}" r="5" fill="#059669" onmousemove="showTip(event,'Minggu ${i+1}: ${v} leads')" onmouseleave="hideTip()"/><text x="${30+i*55}" y="116" text-anchor="middle">M${i+1}</text><text x="${30+i*55}" y="${88-v/mx*80}" text-anchor="middle" class="v">${v}</text>`).join('')}</svg>`})();
+// Tabs: filter sections
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+const f=b.dataset.f;document.querySelectorAll('main section').forEach(s=>{s.classList.toggle('hidden',f!=='all'&&s.dataset.sec!==f)})});
+function toggleDetail(id){document.getElementById(id).classList.toggle('open')}
+function showDonut(){document.querySelector('[data-sec="uang"]').scrollIntoView({behavior:'smooth'})}
+</script>
+</body>
+</html>
