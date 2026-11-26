@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard Kevin v2 — Prototype Interaktif (Data Dummy)</title>
+<title>AI HRIS — Dashboard Prototype Interaktif (Data Dummy)</title>
 <style>
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0}
   header{background:linear-gradient(135deg,#111827,#1e3a5f);padding:20px 24px;position:sticky;top:0;z-index:5}
@@ -39,8 +39,8 @@
 </style>
 </head>
 <body>
-<header><h1>Dashboard Kevin — Agency &amp; Management</h1><p>Satu dashboard untuk semua data: agency, management, Bibo Tracking, laporan karyawan &amp; KPI. Klik kartu / baris karyawan untuk detail.</p></header>
-<div class="banner"><b>PROTOTYPE v2 — semua angka di bawah ini DATA DUMMY</b> untuk nunjukin layout ke Kevin. Bukan data asli. Angka sama persis dengan v1, yang baru: grafik + bisa diklik.</div>
+<header><h1>AI HRIS — Agency &amp; Management</h1><p>Satu dashboard untuk semua data: agency, management, Bibo Tracking, laporan karyawan &amp; KPI. Klik kartu / baris karyawan untuk detail.</p></header>
+<div class="banner"><b>PROTOTYPE — semua angka di bawah ini DATA DUMMY</b> untuk nunjukin layout. Bukan data asli. Grafik + bisa diklik.</div>
 <nav class="tabs" id="tabs">
   <button class="on" data-f="all">Semua</button><button data-f="uang">💰 Uang</button><button data-f="sales">📈 Sales / Leads</button><button data-f="talent">⭐ Talent</button><button data-f="tim">👥 Tim &amp; KPI</button><button data-f="insight">🤖 AI Insight</button>
 </nav>
@@ -71,10 +71,10 @@
 </section>
 
 <section data-sec="talent">
-  <h2>3. Talent &amp; Campaign — Management</h2><p class="sub">6 talent Kevin — nama asli sengaja TIDAK dikarang, nunggu list Kevin</p>
+  <h2>3. Talent &amp; Campaign — Management</h2><p class="sub">Daftar talent — isi dari data setup bisnis (nama, niche, followers, rate card)</p>
   <table><tr><th>Talent</th><th>Niche</th><th>Followers</th><th>Rate card</th><th>Campaign jalan</th><th>Income</th></tr>
   <tr><td>Talent 1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 3</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 4</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 5</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Talent 6</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></table>
-  <p class="muted">Isi 6 talent Kevin di sini: nama, platform, niche, followers, rate card. Campaign &amp; income per talent muncul otomatis setelah data deal diisi.</p>
+  <p class="muted">Isi daftar talent di sini: nama, platform, niche, followers, rate card. Campaign &amp; income per talent muncul otomatis setelah data deal diisi.</p>
 </section>
 
 <section data-sec="tim">
@@ -83,34 +83,34 @@
   <tr class="click" onclick="toggleDetail('dA')"><td>Karyawan A ▾</td><td>Lead Hunter</td><td><b>70% kuantitas</b> · <b class="ok">200% kualitas</b><div class="bar"><i style="width:70%"></i></div></td><td>↗ M2 naik, ↘ M4 turun</td><td>20 / 22 hari</td><td>38 jam / 40 jam</td></tr>
   <tr class="click" onclick="toggleDetail('dB')"><td>Karyawan B ▾</td><td>Editor</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
   <tr class="click" onclick="toggleDetail('dC')"><td>Karyawan C ▾</td><td>HRD</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-  <tr class="click" onclick="toggleDetail('dD')"><td>Karyawan D ▾</td><td>(role ke-4: isi Kevin)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></table>
+  <tr class="click" onclick="toggleDetail('dD')"><td>Karyawan D ▾</td><td>(role ke-4: isi saat setup)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></table>
   <div class="detail" id="dA"><b>Karyawan A — Lead Hunter</b> <span class="pill warn">Kuantitas gagal · Kualitas 2x</span>
     <p>Target sebulan: 500 leads &amp; 5 closing. Realisasi 50+150+100+50 = <b>350 leads (70%)</b>, tapi <b>10 closing (200%)</b>.</p>
     <div class="bar-row"><span>Kuantitas</span><div class="bar"><i class="bad" style="width:70%"></i></div><b>70%</b></div>
     <div class="bar-row"><span>Kualitas</span><div class="bar"><i style="width:100%"></i></div><b>200%</b></div>
     <div class="bar-row"><span>Bibo vs laporan</span><div class="bar"><i style="width:95%"></i></div><b>38/40 jam</b></div>
     <p class="muted">Bibo di sini sebagai pembanding, bukan vonis: kalau laporan bilang kerja 8 jam tapi Bibo aktif 3 jam, AI nge-flag buat diklarifikasi.</p></div>
-  <div class="detail" id="dB"><b>Karyawan B — Editor.</b> KPI menunggu Kevin: video selesai, revisi, tepat waktu. Form harian per role dibuat AI setelah jobdesk + KPI dikasih.</div>
-  <div class="detail" id="dC"><b>Karyawan C — HRD.</b> KPI menunggu Kevin: proses rekrutmen/onboarding, tanpa target kuantitas.</div>
-  <div class="detail" id="dD"><b>Karyawan D.</b> Role ke-4 menunggu Kevin.</div>
+  <div class="detail" id="dB"><b>Karyawan B — Editor.</b> KPI menunggu setup: video selesai, revisi, tepat waktu. Form harian per role dibuat AI setelah jobdesk + KPI dikasih.</div>
+  <div class="detail" id="dC"><b>Karyawan C — HRD.</b> KPI menunggu setup: proses rekrutmen/onboarding, tanpa target kuantitas.</div>
+  <div class="detail" id="dD"><b>Karyawan D.</b> Role ke-4 menunggu setup.</div>
 </section>
 
 <section data-sec="insight">
   <h2>5. AI Insight</h2><p class="sub">Rangkuman otomatis dari data di atas (dummy)</p>
   <ul><li><b>Mingguan — Karyawan A:</b> kuantitas kurang (70%), kualitas over (200%). Saran: pertahankan kualitas pitch, tambah volume di minggu 1 &amp; 4 yang drop.</li>
-  <li><b>Bulanan:</b> Karyawan A — kualitas meningkat, kuantitas stagnan. Editor &amp; HRD — menunggu KPI per role dari Kevin.</li></ul>
+  <li><b>Bulanan:</b> Karyawan A — kualitas meningkat, kuantitas stagnan. Editor &amp; HRD — menunggu KPI per role saat setup.</li></ul>
 </section>
 
 <section data-sec="insight">
-  <h2>Data yang harus di-supply Kevin (biar dashboard ini keisi beneran)</h2>
-  <ul><li>List 6 talent: nama, platform, niche, followers, rate card.</li><li>Jobdesk + KPI per karyawan/role (lead hunter, editor, HRD, + role ke-4).</li><li>Kategori brand target pertama (misal beauty / F&amp;B / fashion / gaming).</li><li>Akses / alamat Bibo Tracking (self-hosted atau cloud) buat auto-sync — Muse sudah gabung Tailscale Alfan, tinggal alamat &amp; port-nya.</li><li>Deal/closing yang sudah jalan: brand, nominal, tanggal, talent/client-nya.</li></ul>
+  <h2>Data yang harus di-supply (biar dashboard ini keisi beneran)</h2>
+  <ul><li>List 6 talent: nama, platform, niche, followers, rate card.</li><li>Jobdesk + KPI per karyawan/role (lead hunter, editor, HRD, + role ke-4).</li><li>Kategori brand target pertama (misal beauty / F&amp;B / fashion / gaming).</li><li>Akses / alamat Bibo Tracking (self-hosted atau cloud) buat auto-sync — Tinggal alamat &amp; port-nya untuk auto-sync.</li><li>Deal/closing yang sudah jalan: brand, nominal, tanggal, talent/client-nya.</li></ul>
   <p class="muted">Karyawan nantinya lihat versi sendiri saja: KPI dia, progres dia, jam Bibo dia, laporan mingguan/bulanan dia — tanpa gaji &amp; performa teman.</p>
 </section>
 </main>
-<footer>Prototype v2, 1 file, tanpa backend &amp; tanpa data asli, tanpa dependensi eksternal (grafik SVG + JS sendiri). Dibuat 2026-11-26 dari v1 + permintaan Alfan "lebih interaktif, ada grafiknya". Angka dummy sama dengan v1.</footer>
+<footer>Prototype, 1 file, tanpa backend &amp; tanpa data asli, tanpa dependensi eksternal (grafik SVG + JS sendiri). Semua angka data dummy.</footer>
 <div class="tip" id="tip"></div>
 <script>
-// shortcut: grafik digambar dari data dummy yang sama dengan v1; ganti angka di sini kalau data asli masuk.
+// shortcut: grafik digambar dari data dummy; ganti angka di sini kalau data asli masuk.
 const tip=document.getElementById('tip');
 function showTip(e,t){tip.textContent=t;tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'}
 function hideTip(){tip.style.display='none'}
